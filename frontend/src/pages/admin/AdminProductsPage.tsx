@@ -69,6 +69,7 @@ export const AdminProductsPage: React.FC = () => {
     productApi
       .getProducts({ includeInactive: true })
       .then((res) => setProducts(res.products))
+      .catch((err: any) => showToast(err?.message || 'Could not load products', 'error'))
       .finally(() => setLoading(false));
   };
 
@@ -280,11 +281,10 @@ export const AdminProductsPage: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                          p.isActive
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${p.isActive
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                             : 'bg-stone-200 text-stone-600'
-                        }`}
+                          }`}
                       >
                         {p.isActive ? 'Active' : 'Hidden'}
                       </span>

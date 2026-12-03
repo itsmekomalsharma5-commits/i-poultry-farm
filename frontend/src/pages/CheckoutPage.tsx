@@ -142,6 +142,16 @@ export const CheckoutPage: React.FC = () => {
       });
 
       if (paymentMethod === 'razorpay' && paymentConfig.razorpayEnabled) {
+        if (!(window as any).Razorpay) {
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('Failed to load Razorpay Checkout SDK'));
+            document.body.appendChild(script);
+          }).catch(() => {});
+        }
         const rz = await orderApi.createRazorpayOrder(res.order._id);
         const options = {
           key: rz.keyId,

@@ -15,6 +15,7 @@ export const AdminReportsPage: React.FC = () => {
     adminApi
       .getReports(days)
       .then((res) => setReports(res.reports))
+      .catch(() => setReports(null))
       .finally(() => setLoading(false));
   }, [days]);
 

@@ -23,6 +23,7 @@ export const AdminDashboardPage: React.FC = () => {
     adminApi
       .getDashboard()
       .then((res) => setSummary(res.summary))
+      .catch(() => setSummary(null))
       .finally(() => setLoading(false));
   }, []);
 

@@ -36,6 +36,7 @@ export const AdminInventoryPage: React.FC = () => {
         setProducts(res.products);
         setHistory(res.history);
       })
+      .catch((err: any) => showToast(err?.message || 'Could not load inventory', 'error'))
       .finally(() => setLoading(false));
   };
 

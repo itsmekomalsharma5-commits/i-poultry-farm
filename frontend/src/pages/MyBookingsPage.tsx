@@ -18,6 +18,7 @@ export const MyBookingsPage: React.FC = () => {
     bookingApi
       .getMyBookings()
       .then((res) => setBookings(res.bookings))
+      .catch((err: any) => showToast(err?.message || 'Could not load bookings', 'error'))
       .finally(() => setLoading(false));
   };
 

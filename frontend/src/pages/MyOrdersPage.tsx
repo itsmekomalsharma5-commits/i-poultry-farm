@@ -21,8 +21,9 @@ export const MyOrdersPage: React.FC = () => {
     orderApi
       .getMyOrders()
       .then((res) => setOrders(res.orders))
+      .catch((err: any) => showToast(err?.message || 'Could not load orders', 'error'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   const handleReorder = async (order: Order) => {
     let addedCount = 0;

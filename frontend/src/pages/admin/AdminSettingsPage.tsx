@@ -17,8 +17,9 @@ export const AdminSettingsPage: React.FC = () => {
     adminApi
       .getSettings()
       .then((res) => setForm(res.settings))
+      .catch((err: any) => showToast(err?.message || 'Could not load settings', 'error'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();

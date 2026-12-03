@@ -19,6 +19,7 @@ export const AdminCustomersPage: React.FC = () => {
     adminApi
       .getCustomers(search)
       .then((res) => setCustomers(res.customers))
+      .catch((err: any) => showToast(err?.message || 'Could not load customers', 'error'))
       .finally(() => setLoading(false));
   };
 

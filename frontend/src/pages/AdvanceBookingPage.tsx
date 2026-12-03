@@ -22,8 +22,10 @@ export const AdvanceBookingPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const nextWeek = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [nextWeek] = useState(() =>
+    new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  );
 
   const [productId, setProductId] = useState(searchParams.get('productId') || '');
   const [variantId, setVariantId] = useState(searchParams.get('variantId') || '');
@@ -54,8 +56,11 @@ export const AdvanceBookingPage: React.FC = () => {
           if (initialVar) setVariantId(initialVar._id);
         }
       })
+      .catch((err: any) => {
+        showToast(err?.message || 'Could not load products for booking', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [searchParams]);
+  }, [searchParams, showToast]);
 
   useEffect(() => {
     if (user) {

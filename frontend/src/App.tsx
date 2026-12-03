@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, Link } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { SettingsProvider } from './context/SettingsContext';
@@ -106,6 +106,25 @@ export function App() {
                         <ProtectedRoute>
                           <MyBookingsPage />
                         </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="*"
+                      element={
+                        <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
+                          <h1 className="font-display font-extrabold text-3xl text-stone-900 dark:text-white">
+                            Page Not Found
+                          </h1>
+                          <p className="text-sm text-stone-500">
+                            The farm page you are looking for does not exist or may have moved.
+                          </p>
+                          <Link
+                            to="/"
+                            className="inline-block px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold"
+                          >
+                            Back to Home
+                          </Link>
+                        </div>
                       }
                     />
                   </Route>

@@ -23,6 +23,7 @@ export const AdminOrdersPage: React.FC = () => {
     adminApi
       .getOrders({ status: statusFilter, search, dateFrom })
       .then((res) => setOrders(res.orders))
+      .catch((err: any) => showToast(err?.message || 'Could not load orders', 'error'))
       .finally(() => setLoading(false));
   };
 

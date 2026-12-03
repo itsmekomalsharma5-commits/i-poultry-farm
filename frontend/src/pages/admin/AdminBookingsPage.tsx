@@ -33,6 +33,7 @@ export const AdminBookingsPage: React.FC = () => {
     adminApi
       .getBookings({ status: statusFilter, search })
       .then((res) => setBookings(res.bookings))
+      .catch((err: any) => showToast(err?.message || 'Could not load bookings', 'error'))
       .finally(() => setLoading(false));
   };
 
